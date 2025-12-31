@@ -1,0 +1,104 @@
+<div
+  class="bg-slate-100 shadow-lg border border-dotted border-slate-500 px-6 sm:py-1 py-3 rounded-md transition-all duration-100">
+  <div class="flex sm:flex-row flex-col sm:justify-between justify-between w-full sm:gap-0 gap-5 py-5">
+    <div class="flex-1 sm:space-y-1 max-w-full overflow-x-auto overflow-y-hidden">
+      <div class="text-slate-900 pb-1 sm:pb-0 flex items-center gap-2">
+        <a [href]="environment.frontendUrl + '/s/' + shortUrl.shortUrl" target="_blank"
+          class="text-[17px] font-montserrat font-[600] text-linkColor" (click)="refreshPage()">
+          {{ subDomain + "/s/" + shortUrl.shortUrl }}
+        </a>
+        <svg class="text-linkColor w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <h3 class="text-slate-700 font-[400] text-[17px]">
+          {{ shortUrl.originalUrl }}
+        </h3>
+      </div>
+
+      <div class="flex items-center gap-8 pt-6">
+        <div class="flex gap-1 items-center font-semibold text-green-800">
+          <span>
+            <svg class="text-[22px] me-1 w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,16.5L18,9.5L16.5,8L11,13.5L7.5,10L6,11.5L11,16.5Z" />
+            </svg>
+          </span>
+          <span class="text-[16px]">{{ shortUrl.clickCount }}</span>
+          <span class="text-[15px]">
+            {{ shortUrl.clickCount === 0 || shortUrl.clickCount === 1 ? "Click" : "Clicks" }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 font-semibold text-lg text-slate-800">
+          <span>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V7H5V5H19M5,19V9H19V19H5M7,11H9V17H7V11M11,11H13V17H11V11M15,11H17V17H15V11Z" />
+            </svg>
+          </span>
+          <span class="text-[17px]">
+            {{ formatDate(shortUrl.createdDate) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-1 sm:justify-end items-center gap-4">
+      <div (click)="copyToClipboard()"
+        class="flex cursor-pointer gap-1 items-center bg-btnColor py-2 font-semibold shadow-md shadow-slate-500 px-6 rounded-md text-white">
+        {{ isCopied ? "Copied" : "Copy" }}
+        <svg *ngIf="!isCopied" class="text-md w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
+        </svg>
+        <svg *ngIf="isCopied" class="text-md w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" />
+        </svg>
+      </div>
+
+      <div (click)="analyticsHandler(shortUrl.shortUrl)"
+        class="flex cursor-pointer gap-1 items-center bg-rose-700 py-2 font-semibold shadow-md shadow-slate-500 px-6 rounded-md text-white">
+        Analytics
+        <svg class="text-md w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 17h3v-7H3v7zm5 0h3v-4H8v4zm5 0h3v-10h-3v10zm5 0h3v-13h-3v13z" />
+        </svg>
+
+      </div>
+
+      <div (click)="deleteHandler(shortUrl.shortUrl)"
+        class="flex cursor-pointer gap-1 items-center bg-rose-700 py-2 font-semibold shadow-md shadow-slate-500 px-6 rounded-md text-white">
+        Delete
+        <svg class="text-md w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9 3v1H4v2h1v13a1 1 0 001 1h10a1 1 0 001-1V6h1V4h-5V3H9zm2 4v10h-2V7h2zm4 0v10h-2V7h2z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div [class.flex]="analyticToggle" [class.hidden]="!analyticToggle"
+    class="max-h-96 sm:mt-0 mt-5 min-h-96 relative border-t-2 w-[100%] overflow-hidden">
+    <div *ngIf="loader" class="min-h-[calc(450px-140px)] flex justify-center items-center w-full">
+      <div class="flex flex-col items-center gap-1">
+        <app-loader></app-loader>
+        <p class="text-slate-700">Please Wait...</p>
+      </div>
+    </div>
+
+    <div *ngIf="!loader">
+      <div *ngIf="analyticsData.length === 0"
+        class="absolute flex flex-col justify-center sm:items-center items-end w-full left-0 top-0 bottom-0 right-0 m-auto">
+        <h1 class="text-slate-800 font-serif sm:text-2xl text-[15px] font-bold mb-1">
+          No Data For This Time Period
+        </h1>
+        <h3 class="sm:w-96 w-[90%] sm:ml-0 pl-6 text-center sm:text-lg text-[12px] text-slate-600">
+          Share your short link to view where your engagements are coming from
+        </h3>
+      </div>
+      <app-graph [graphData]="analyticsData"></app-graph>
+    </div>
+  </div>
+</div>

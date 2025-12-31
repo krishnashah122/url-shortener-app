@@ -1,0 +1,45 @@
+<div class="min-h-calc lg:px-14 sm:px-8 px-4">
+  <div class="lg:flex-row flex-col lg:py-5 pt-16 lg:gap-10 gap-8 flex justify-between items-center">
+    <div class="flex-1 justify-center items-center w-[70%] mx-auto text-center mb-8 p-4">
+      <h1 class="font-bold font-roboto text-slate-800 md:text-5xl sm:text-4xl text-3xl md:leading-[55px] sm:leading-[45px] leading-20 lg:w-full md:w-[70%] w-full mt-4">
+        Shrinklytics: Effortless URL Shortening & Advanced Analytics
+      </h1>
+      <br>
+      <p class="text-slate-700 text-sm my-5">
+        Streamline the way you share links with Shrinklytics, your all-in-one solution for creating short, shareable URLs and tracking their performance. Designed for speed, security, and deep insights, Shrinklytics empowers individuals and teams to maximize their digital presence with simplicity and confidence.
+      </p>
+      <br>
+      <div class="flex items-center gap-3 justify-center">
+        <button
+          (click)="dashBoardNavigateHandler()"
+          class="bg-custom-gradient font-bold w-40 text-white rounded-md py-2">
+          Create Short Links
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="sm:pt-12 pt-7">
+    <p class="text-slate-800 font-roboto font-bold lg:w-[60%] md:w-[70%] sm:w-[80%] mx-auto text-3xl text-center">
+      Why Choose Shrinklytics?
+    </p>
+    <br>
+    <div class="pt-4 pb-7 grid lg:gap-7 gap-4 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 mt-4">
+      <app-card
+        title="Instant Link Shortening"
+        desc="Generate concise, memorable links in seconds, making your URLs easier to share and manage across platforms.">
+      </app-card>
+      <app-card
+        title="Insightful Analytics"
+        desc="Monitor clicks, geographic locations, and referral sources with a comprehensive analytics dashboard, helping you optimize your campaigns and strategies.">
+      </app-card>
+      <app-card
+        title="Rock-Solid Security"
+        desc="Every generated link is protected by modern encryption and enhanced security protocols, ensuring your data and links remain safe.">
+      </app-card>
+      <app-card
+        title="Reliability You Can Trust"
+        desc="Our robust infrastructure guarantees high uptime and lightning-fast redirects, so your links work flawlessly—every time.">
+      </app-card>
+    </div>
+  </div>
+</div>

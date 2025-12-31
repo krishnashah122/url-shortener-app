@@ -1,0 +1,41 @@
+<div class="flex justify-center items-center bg-white rounded-md">
+  <form
+    (ngSubmit)="createShortUrlHandler()"
+    [formGroup]="createForm"
+    class="sm:w-[450px] w-[360px] relative shadow-custom pt-8 pb-5 sm:px-8 px-4 rounded-lg">
+
+    <h1 class="font-montserrat sm:mt-0 mt-3 text-center font-bold sm:text-2xl text-[22px] text-slate-800">
+      Create New Shorten Url
+    </h1>
+
+    <hr class="mt-2 sm:mb-5 mb-3 text-slate-950" />
+
+    <div class="mb-5">
+      <app-text-field
+        label="Enter URL"
+        id="originalUrl"
+        placeholder="https://example.com"
+        type="url"
+        message="Url is required"
+        [control]="createForm.get('originalUrl')!"
+        [required]="true">
+      </app-text-field>
+    </div>
+    
+    <button
+      [disabled]="loading || createForm.invalid"
+      type="submit"
+      class="bg-customRed block mx-auto text-white w-32 bg-custom-gradient py-2 transition-colors rounded-md my-3 disabled:opacity-50">
+      {{ loading ? "Loading..." : "Create" }}
+    </button>
+
+    <button
+      *ngIf="!loading"
+      (click)="closeModal()"
+      class="absolute right-2 top-2"
+      type="button">
+      <span class="text-slate-800 text-xl">✕</span>
+    </button>
+
+  </form>
+</div>

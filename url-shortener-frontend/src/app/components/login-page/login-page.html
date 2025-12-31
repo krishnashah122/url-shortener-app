@@ -1,0 +1,36 @@
+<div class="min-h-[calc(100vh-64px)] flex justify-center items-center">
+  <form (ngSubmit)="loginHandler()" [formGroup]="loginForm"
+    class="sm:w-[450px] w-[360px] shadow-custom py-8 sm:px-8 px-4 rounded-md">
+    <h1 class="text-center font-serif text-btnColor font-bold lg:text-3xl text-2xl">
+      Login Here
+    </h1>
+
+    <hr class="mt-2 mb-5 text-black" />
+
+    <div class="flex flex-col gap-3 mb-5">
+      <app-text-field label="Username" id="username" type="text" message="*Username is required"
+        placeholder="Type your username" [control]="loginForm.get('username')!" [required]="true">
+      </app-text-field>
+
+      <app-text-field label="Password" id="password" type="password" message="*Password is required"
+        placeholder="Type your password" [control]="loginForm.get('password')!" [min]="6" [required]="true">
+      </app-text-field>
+    </div>
+
+    <button [disabled]="loader || loginForm.invalid" type="submit"
+      class="font-semibold text-white bg-custom-gradient w-full py-2 hover:text-slate-400 transition-colors duration-100 rounded-sm my-3 disabled:opacity-50">
+      {{ loader ? "Loading..." : "Login" }}
+    </button>
+
+    <p *ngIf="statusMessage" [ngClass]="statusClass" class="text-center mt-4 font-semibold">
+      {{ statusMessage }}
+    </p>
+
+    <p class="text-center text-sm text-slate-700 mt-6">
+      Don't have an account?
+      <a class="font-semibold underline hover:text-black" routerLink="/register">
+        <span class="text-btnColor"> Signup</span>
+      </a>
+    </p>
+  </form>
+</div>

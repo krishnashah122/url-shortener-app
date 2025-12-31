@@ -1,0 +1,49 @@
+<div class="lg:px-14 sm:px-8 px-4 min-h-[calc(100vh-64px)]">
+  <div *ngIf="isLoading; else dashboardContent">
+    <app-loader></app-loader>
+  </div>
+  
+  <ng-template #dashboardContent>
+    <div class="lg:w-[90%] w-full mx-auto py-16">
+      <!-- <div class="h-96 relative">
+        <div *ngIf="totalClicks.length === 0" class="absolute flex flex-col justify-center sm:items-center items-end w-full left-0 top-0 bottom-0 right-0 m-auto">
+          <h1 class="text-slate-800 font-serif sm:text-2xl text-[18px] font-bold mb-1">
+            No Data For This Time Period
+          </h1>
+          <h3 class="sm:w-96 w-[90%] sm:ml-0 pl-6 text-center sm:text-lg text-sm text-slate-600">
+            Share your short link to view where your engagements are coming from
+          </h3>
+        </div>
+      </div> -->
+
+      <app-graph [graphData]="totalClicks"></app-graph>
+
+      <div class="py-5 sm:text-end text-center">
+        <button
+          class="bg-custom-gradient font-bold px-4 py-2 rounded-md text-white"
+          (click)="openShortenPopup()">
+          Create a Short URL
+        </button>
+      </div>
+
+      <div>
+        <div *ngIf="!isLoading && myShortenUrls.length === 0" class="flex justify-center pt-16">
+          <div class="flex gap-2 items-center justify-center py-6 sm:px-8 px-5 rounded-md shadow-lg bg-gray-50">
+            <h1 class="text-slate-800 font-montserrat sm:text-[18px] text-[14px] font-semibold mb-1">
+              You haven't created any short link yet
+            </h1>
+            <svg class="text-blue-500 sm:text-xl text-sm w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24zm2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.42l-.47.48a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24z"/>
+            </svg>
+          </div>
+        </div>
+        <app-shorten-url-list *ngIf="!isLoading && myShortenUrls.length > 0" [data]="myShortenUrls"></app-shorten-url-list>
+      </div>
+    </div>
+  </ng-template>
+
+  <app-shorten-popup
+    [open]="shortenPopUp"
+    (close)="closeShortenPopup()">
+  </app-shorten-popup>
+</div>

@@ -1,0 +1,7 @@
+<div class="my-6 space-y-4 flex flex-col">
+  <app-shorten-item
+    *ngFor="let item of data; trackBy: trackByFn"
+    [shortUrl]="item"
+    class="space-y-4 sm:space-y-0 p-6">
+  </app-shorten-item>
+</div>

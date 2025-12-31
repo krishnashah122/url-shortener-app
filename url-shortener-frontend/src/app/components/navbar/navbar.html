@@ -1,0 +1,76 @@
+<div class="h-16 bg-custom-gradient z-50 flex items-center sticky top-0">
+  <div class="lg:px-14 sm:px-8 px-4 w-full flex justify-between">
+    <a routerLink="/">
+      <h1 class="font-bold text-4xl text-white sm:mt-0 mt-2">
+        Shrinklytics
+      </h1>
+    </a>
+    <ul
+      class="flex sm:gap-10 gap-4 sm:items-center sm:mt-1 sm:pt-0 pt-3 text-slate-800 sm:static absolute left-0 top-[62px] sm:shadow-none shadow-md transition-all duration-100 sm:h-fit sm:bg-none sm:w-fit w-full sm:flex-row flex-col px-4 sm:px-0"
+      [class.h-fit]="navbarOpen"
+      [class.sm:pb-0]="navbarOpen"
+      [class.pb-5]="navbarOpen"
+      [class.h-0]="!navbarOpen"
+      [class.overflow-hidden]="!navbarOpen"
+    >
+      <li class="hover:text-btnColor font-[500] transition-all duration-150">
+        <a
+          routerLink="/"
+          routerLinkActive="text-white font-semibold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [class.text-gray-200]="router.url !== '/'"
+        >
+          Home
+        </a>
+      </li>
+      <li class="hover:text-btnColor font-[500] transition-all duration-150">
+        <a
+          routerLink="/about"
+          routerLinkActive="text-white font-semibold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [class.text-gray-200]="router.url !== '/about'"
+        >
+          About
+        </a>
+      </li>
+      <li *ngIf="token" class="hover:text-btnColor font-[500] transition-all duration-150">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="text-white font-semibold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [class.text-gray-200]="router.url !== '/dashboard'"
+        >
+          Dashboard
+        </a>
+      </li>
+      <li *ngIf="!token">
+        <a routerLink="/register">
+          <span class="sm:ml-0 -ml-1 bg-rose-700 text-white cursor-pointer w-24 text-center font-semibold p-4 hover:text-slate-300 transition-all duration-150">
+            Signup
+          </span>
+        </a>
+      </li>
+      <li *ngIf="!token">
+        <a routerLink="/login">
+          <span class="sm:ml-0 -ml-1 bg-rose-700 text-white cursor-pointer w-24 text-center font-semibold p-4 hover:text-slate-300 transition-all duration-150">
+            Login
+          </span>
+        </a>
+      </li>
+      <li *ngIf="token">
+        <button
+          (click)="onLogOutHandler()"
+          class="sm:ml-0 -ml-1 bg-rose-700 text-white cursor-pointer w-24 text-center font-semibold px-2 py-2 rounded-md hover:text-slate-300 transition-all duration-150">
+          Logout
+        </button>
+      </li>
+    </ul>
+    <button
+      (click)="toggleNavbar()"
+      class="sm:hidden flex items-center sm:mt-0 mt-2"
+    >
+      <span *ngIf="navbarOpen" class="text-white text-3xl">✕</span>
+      <span *ngIf="!navbarOpen" class="text-white text-3xl">☰</span>
+    </button>
+  </div>
+</div>
